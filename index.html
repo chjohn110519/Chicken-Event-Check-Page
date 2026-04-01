@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 벚꽃치킨 신청 조회</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    background: #fff5f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* 벚꽃잎 떨어지는 애니메이션 */
+  .petal {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: #ffb7c5;
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.6;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 0;
+  }
+  .petal:nth-child(odd) { background: #ffc4d0; width: 10px; height: 10px; }
+  .petal:nth-child(3n) { background: #ffd6e0; width: 8px; height: 8px; opacity: 0.4; }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(105vh) rotate(360deg) translateX(80px); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 48px 36px;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 8px 40px rgba(255,150,170,0.18);
+    text-align: center;
+    border: 1px solid rgba(255,183,197,0.3);
+  }
+
+  .emoji-title { font-size: 48px; margin-bottom: 8px; }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #c2185b;
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 32px;
+  }
+
+  .input-group {
+    margin-bottom: 16px;
+    text-align: left;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 6px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #ffd6e0;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Noto Sans KR', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #fff;
+  }
+
+  .input-group input:focus {
+    border-color: #ff6b8a;
+  }
+
+  .input-group input::placeholder {
+    color: #ccc;
+  }
+
+  button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #ff6b8a 0%, #c2185b 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(194,24,91,0.25);
+  }
+
+  button:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(194,24,91,0.35); }
+  button:active { transform: translateY(0); }
+
+  .result {
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result.success {
+    display: block;
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+    border: 1px solid #a5d6a7;
+    color: #2e7d32;
+  }
+
+  .result.fail {
+    display: block;
+    background: linear-gradient(135deg, #fce4ec, #fff3e0);
+    border: 1px solid #ef9a9a;
+    color: #c62828;
+  }
+
+  .result .result-icon { font-size: 36px; margin-bottom: 8px; }
+  .result .result-title { font-size: 18px; font-weight: 900; }
+  .result .result-detail { font-size: 13px; margin-top: 4px; color: #888; }
+
+  .footer {
+    margin-top: 28px;
+    font-size: 11px;
+    color: #bbb;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<!-- 벚꽃잎 -->
+<script>
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (4 + Math.random() * 6) + 's';
+  p.style.animationDelay = (Math.random() * 8) + 's';
+  document.body.appendChild(p);
+}
+</script>
+
+<div class="container">
+  <div class="emoji-title">🌸🍗</div>
+  <h1>벚꽃치킨 신청 조회</h1>
+  <p class="subtitle">산업경영공학과 × 산책</p>
+
+  <div class="input-group">
+    <label>학번</label>
+    <input type="text" id="studentId" placeholder="예: 20240001" inputmode="numeric" maxlength="8">
+  </div>
+
+  <div class="input-group">
+    <label>이름</label>
+    <input type="text" id="studentName" placeholder="예: 홍길동">
+  </div>
+
+  <button onclick="checkRegistration()">조회하기</button>
+
+  <div class="result" id="result"></div>
+
+  <div class="footer">
+    입력된 정보는 서버에 전송되지 않으며,<br>
+    브라우저에서만 처리됩니다.
+  </div>
+</div>
+
+<script>
+// 해시 데이터 (generate_hash.py로 생성)
+const HASH_DATA = [{"hash": "997d651ed447b138ec00b6a45681a94e242a8140fd6a3ed4a2c239aea21f7265", "source": "priority"}, {"hash": "c25bc217a37e47afd00206b789d5512dcaa523b82c051e9535d14777d505a076", "source": "priority"}, {"hash": "448b85b3c244b4e18f00b28fb84c59023ca3d0a14b6151e3b58c8bde81dc2b83", "source": "priority"}, {"hash": "8e748be05bb38497c4b1f50eaa78791e954c3b5ad3e7cf9f4fcf0105360b0879", "source": "priority"}, {"hash": "7c5f33bf0af5f9c19bcfe57b0f0a686e5dc6ad4a10bcf53f2189373c1a1b54f2", "source": "priority"}, {"hash": "3e2096a8f38b7b3afdab0add807074586b9aada76511e75649e9c38ca7697db1", "source": "priority"}, {"hash": "db2464dffa2bb8102c7b280b7488310fad971c30020b0ec39f49a6f585cae493", "source": "priority"}, {"hash": "5973480fc66ec0301d9f82b522bf6989d684eadc016ed07fa384c7bd40038a69", "source": "priority"}, {"hash": "226496561b1e6175900eb7180518131ce9241c288d3154d31c3c367341389715", "source": "priority"}, {"hash": "86e2178a3dc2e7ddeded3416e6290eeaf1d3e4520c6f0b02d43e85701b2331f3", "source": "priority"}, {"hash": "8a89dad0fd389ecfac9e73691785f9bea08d08cc917ca8949735a238cfbec7d4", "source": "priority"}, {"hash": "f30eeb4493f144600d0767a1b0fe45ae24926c491ea6ba402596d92c67c70958", "source": "priority"}, {"hash": "451161f7fb9a8914ba7a9eba24ec657f067614814c8c829b5695d7e4dbea5331", "source": "priority"}, {"hash": "0328eb37fe29637002bf73ef93b034b94007a92a70dfe62b8043adfcc792b241", "source": "priority"}, {"hash": "a398e130018ccf575f72e4b68f317e33ac1e5f3a952037fa90139f93d4cf2943", "source": "priority"}, {"hash": "ce2e7b5e8ec90980b99ad2404424a188533d5810d03f019942444bf790a0d072", "source": "priority"}, {"hash": "9d671904ba88e1fc354de80087c2c533b3fb339fbee4c5e978f3379365fed2c5", "source": "priority"}, {"hash": "8804f5b0a4bde3b10eb16348b2004ca873cc1941a0ad3ccf9060e16bf28541da", "source": "priority"}, {"hash": "3f6444e21a16884c48de2befe35c58eefe15c5057ec3c349617369e55f35de8e", "source": "priority"}, {"hash": "6a9fea0df2ef4fa80b65680eb55162255edc440523be0a88c0922addca427ebe", "source": "priority"}, {"hash": "27610db09424eec7a3d8b140df8b36b0aca93824b688cdb0a264608dbf2a2dd0", "source": "priority"}, {"hash": "ab96d299616c9f5c6bd74e4552fd1c72c1d0465cde36e44c38d5cf71f1e50258", "source": "priority"}, {"hash": "c6a92dfa915fe69876f0f8225065753b3988cc041b01d8ca2d78766c855e5521", "source": "priority"}, {"hash": "8e1f0e1a0089bb308deaec9164d601e4b2ac206e371afdd00ab5734248370453", "source": "priority"}, {"hash": "6a5954df1c4499967baa50d61d6555a9c04e786c3ddd92b256d72bbd4eb8259d", "source": "priority"}, {"hash": "96adb4a29287f32c19681d663321b61d0a9a0934d5b9c8a363848506a2477a44", "source": "priority"}, {"hash": "bdf7c9e4f7324f248302adc1a1b3801945dbaafa916f9a78aa1eae7356b39cf3", "source": "priority"}, {"hash": "85453760360a8360272edcb1db1c5dbfeffb7851ff5915c4046b279b636d366d", "source": "priority"}, {"hash": "6ef73f0718d45ddb61e3e09c4c9bed1fd799b74a3159f5793c85b60f51c90a2b", "source": "priority"}, {"hash": "93558f2dd9f0b4de46f2df73fcb24d544604664db1d1bf205faf6055962873f2", "source": "priority"}, {"hash": "a74702d321acffcf6a0f875bdbfec9e7ddaaf56ecb66048296c42c6a11986da4", "source": "priority"}, {"hash": "416f240a7c0beda29dbc1374dbbb1dd1085916de7387af2668578131c8e26470", "source": "priority"}, {"hash": "2835441c93942d1d8f2f456424c09be86f0ea5b67982149a020704e380babaa5", "source": "general"}, {"hash": "578fe43783dca999f40efeccf56f882eb2f2b2a552bd0f4442ed6c1bf5b900f5", "source": "general"}, {"hash": "1064082dbdab2a24307684336723982abe92e7d754c5b8a54041e0ad5a76dfa8", "source": "general"}, {"hash": "6ff10c16dc70be673218db4361a138a6b1494846b028a63fe7cbe0156135b07f", "source": "general"}, {"hash": "f101b8606f232152806a1c5d21beb357b7b601e9964ec00d88296344a6f72183", "source": "general"}, {"hash": "1f7d4b13ed5b7a6fc7da95deed2b6ce05624744fda9ead11c5a8e524fad95eac", "source": "general"}, {"hash": "9341247cf75351eca3895e03a5fcf415f2371ac7b732ffa04c40d2246a4451a0", "source": "general"}, {"hash": "2f740345eb58fb8c908d63f3275a593c3cd8bb8488dbae31d7874f7578ab1e3b", "source": "general"}, {"hash": "9e22da221808ada323758e43c8702446b166d2dbf15873949e2253e3db036c97", "source": "general"}, {"hash": "fd12701c4b2a8a2fe09484aae23e90694a5950cd02e2cfe9a07d1a3be8267297", "source": "general"}, {"hash": "962d671479f477166648370ca603ffa2e5502ccecd409d89b2574ccca98b5529", "source": "general"}, {"hash": "a975562b20faab52ab716db4f8206fd7c44a3baf698e9931f8a944ac4331b8b7", "source": "general"}, {"hash": "685f3c5461eeb8e9eb36db2c32c57fa278dee4c688aef4e4bb2863c5f78626f4", "source": "general"}, {"hash": "abb6b2720c41b0ba566092fb99c413f25bb5f512ad1f438ead9ab0a449e0774f", "source": "general"}, {"hash": "56932442fdebdcd3e5101e5e3430cef88dd750d04960907dbc5a6abcd3efbd1d", "source": "general"}, {"hash": "1d6c56ad36f0ed7d33a1aeb324fbdccb4f9b14743bcfd77b401d0a8482914d1c", "source": "general"}, {"hash": "5110af90ad6c9edede1103cbeada268dd0e72c47fc15f2587d3236da7038925a", "source": "general"}, {"hash": "6cd408f06435aa974b54c2485952f61510c98f9e74d3dae09c52899a0070ebdd", "source": "general"}, {"hash": "4f67cc1f3f0d7a8b23b5f2e558075e12985ec7755d614eb916fda9ca23461420", "source": "general"}, {"hash": "24a3a382fa113f03fc5c37f8eed7912beb53289c4f7f2d23c14c79370358ce6c", "source": "general"}, {"hash": "491db39f1b31a57818db6f342d8e6cd521c79128c0a52aed604203c119b08ab4", "source": "general"}, {"hash": "1ec72a0ed7546abc771edfd6a2bd1bdb6fef73fc05dfd9d79ca51ff43deb4397", "source": "general"}, {"hash": "6cdbf3900700bcfe405bcb63c8679f87b7370e2b885b4771641d0300df420197", "source": "general"}, {"hash": "425e851fad1176289e39d0052a83bacace5bb9976bec5df5d42b2a3662c428bc", "source": "general"}, {"hash": "adc10bc9c14d4b6ae28c71dc43de46a64004279e2a461623f266eb779b7b2fe7", "source": "general"}, {"hash": "17b9b65f99cb3421f82603f818a0d42015b363d68257b442649e87892253f90a", "source": "general"}, {"hash": "b0d570143903878415abd957260d56c04b8fb172fe0f2115d137253683459a8f", "source": "general"}, {"hash": "805efa339029339c636f486996fb2b62d35d5d7a3d082f8724a9f1bc30721801", "source": "general"}, {"hash": "1f0451a8423a5cbf819f21905e6049ec462a41909145da36cc299547b9edfbb3", "source": "general"}, {"hash": "8a3b83ee60c0d2fd3dd2dd0564264706234c7fe1d1a2782e354d8d7ebb1de9c9", "source": "general"}, {"hash": "282f0ad6a4acc7b36060ff0edf2c49d10e188aebd0b72f45ace46df645218c5d", "source": "general"}, {"hash": "25f6027a83f834fc2a8342465dc2b3c23e64edd1a200a00b94f2a1427a46afda", "source": "general"}, {"hash": "e0a3cbce3874bb875165cb609aeb5d3264156b057cee48e726d021cd0bc8da94", "source": "general"}, {"hash": "a0a83074b1509df86b855aa473fb5a2ea8de4e5a9c2539b5903ca42a9d9d52d8", "source": "general"}, {"hash": "b0c983b73ffb86e1bb507f25e560d0d213707a5f13f5610835672ad62eeb538d", "source": "general"}, {"hash": "6538399e657ad8c02e42e778170a348adde9fed900f0b1cd1181992838e37873", "source": "general"}, {"hash": "0b92f3aa9744d5101ae10d3d4a6333702853db473fd529a92797b28fb70b6bbf", "source": "general"}, {"hash": "406e20d6e8c9b0f5ded7098f936223a53d33220b108a61e2f401fc5536dbb3bd", "source": "general"}, {"hash": "69df1592a6a1e4091fbc98a0409bf4363a53425383f6a1070db59ecd436d8dd3", "source": "general"}, {"hash": "57975165fc1182abd1bd0bccfbf471279e8cce85ef812bd91d6e8ae0872a3fc1", "source": "general"}, {"hash": "51db0b1334c363f0567905df2d9d2029a48555c3b0cbdf77b8593ec48ffc21d3", "source": "general"}, {"hash": "69e7075976b0f9a31fb5f7b65068e4653602b1ea738117cf36fd335e38535f0c", "source": "general"}, {"hash": "ce45479b3786e7c56bae48fec89b0a46fa5555519d19f4c1b1473a280bc0611e", "source": "general"}, {"hash": "91b8344e3b976872cd7304f5986e97940700ccdba6405f15f5759f3801043595", "source": "general"}, {"hash": "d2b919cc88945ebfc4b1285c679802aea98325d45359698c35f66e60bbfd594b", "source": "general"}, {"hash": "70aa27eea88b315a5ec12121f785fa22ab275bd55fbae2bf92839c971dc88587", "source": "general"}, {"hash": "8b9fde4998a3fe535232df45ef020a6eb2e332216523d61459c59423eea5b9c5", "source": "general"}, {"hash": "7b0e0aeab3d965381bca0103447d793a7b5e318b46a0de6292b203b5684fb939", "source": "general"}, {"hash": "c9fbef62662b7850ce235e86679575d31ac80beb5f9e527e425b4121a4db5ab5", "source": "general"}, {"hash": "95d9beb1ca336c9a92afd9292a359b254a96c587c215d7262caee13be9229546", "source": "general"}, {"hash": "0227a3918f3d758f87fc72b0c9ba71c55bffa37556ff159109833c27e166c5a9", "source": "general"}, {"hash": "1ec125879cb612b844c1b0bee7740ff255474d580a95e18ce1f6f080b6ede6e9", "source": "general"}, {"hash": "0c0eeba7b428d7d495cdc8fb4f256105afcdcbaefdade87a453cff0670cc4817", "source": "general"}, {"hash": "64ee72c1b90d9e26dec2e8e723307559bac1bed4c98c0f185fd5e1897bc6564b", "source": "general"}];
+
+async function sha256(message) {
+  const msgBuffer = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function checkRegistration() {
+  const sid = document.getElementById('studentId').value.trim();
+  const name = document.getElementById('studentName').value.trim();
+  const resultEl = document.getElementById('result');
+
+  if (!sid || !name) {
+    resultEl.className = 'result fail';
+    resultEl.innerHTML = `
+      <div class="result-icon">⚠️</div>
+      <div class="result-title">학번과 이름을 모두 입력해주세요</div>
+    `;
+    return;
+  }
+
+  const hash = await sha256(sid + '|' + name);
+  const found = HASH_DATA.find(d => d.hash === hash);
+
+  if (found) {
+    resultEl.className = 'result success';
+    resultEl.innerHTML = `
+      <div class="result-icon">🎉</div>
+      <div class="result-title">신청 완료 확인!</div>
+      <div class="result-detail">벚꽃치킨 행사에 신청되었습니다</div>
+    `;
+  } else {
+    resultEl.className = 'result fail';
+    resultEl.innerHTML = `
+      <div class="result-icon">😢</div>
+      <div class="result-title">신청 내역을 찾을 수 없습니다</div>
+      <div class="result-detail">학번과 이름을 다시 확인해주세요</div>
+    `;
+  }
+}
+
+// 엔터키로 조회
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkRegistration();
+});
+</script>
+</body>
+</html>
